@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Student Performance Prediction System - Final Report</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+body{font-family:Inter,ui-sans-serif,system-ui,sans-serif}
+@media print{.no-print{display:none!important}body{background:white!important}.paper{box-shadow:none!important}}
+</style>
+</head>
+<body class="bg-slate-100 text-slate-800">
+<header class="no-print sticky top-0 z-10 border-b bg-white/95 backdrop-blur">
+ <div class="mx-auto flex max-w-5xl items-center justify-between px-5 py-3">
+  <div><p class="text-xs font-bold uppercase tracking-widest text-indigo-600">MSc Artificial Intelligence</p><p class="font-bold">Final Project Report</p></div>
+  <button onclick="window.print()" class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white">Print / Save PDF</button>
+ </div>
+</header>
+<main class="mx-auto max-w-5xl px-4 py-8">
+<article class="paper overflow-hidden rounded-3xl bg-white shadow-xl">
+ <section class="bg-gradient-to-br from-slate-950 via-indigo-950 to-indigo-700 px-8 py-16 text-white sm:px-14">
+  <p class="text-xs font-bold uppercase tracking-[.2em] text-indigo-200">MSc Artificial Intelligence · Project Report</p>
+  <h1 class="mt-12 max-w-3xl text-4xl font-extrabold leading-tight sm:text-5xl">AI Student Performance Prediction System</h1>
+  <p class="mt-6 max-w-2xl leading-8 text-indigo-100">A project exploring how student academic information can be analysed to estimate performance and identify learners who may benefit from additional academic support.</p>
+  <div class="mt-16 grid gap-5 border-t border-white/20 pt-6 text-sm sm:grid-cols-2">
+   <div><span class="text-indigo-200">Student name</span><p class="mt-1 font-semibold">Bheemreddy Naveen Reddy</p></div>
+   <div><span class="text-indigo-200">Student ID</span><p class="mt-1 font-semibold">2940530</p></div>
+   <div><span class="text-indigo-200">Programme</span><p class="mt-1 font-semibold">MSc Artificial Intelligence</p></div>
+   <div><span class="text-indigo-200">Institution</span><p class="mt-1 font-semibold">University of East London</p></div>
+   <div><span class="text-indigo-200">Supervisor / Module</span><p class="mt-1 font-semibold">[Enter details]</p></div>
+   <div><span class="text-indigo-200">Submission date</span><p class="mt-1 font-semibold">14 December 2026</p></div>
+  </div>
+ </section>
+ <div class="space-y-12 px-7 py-10 sm:px-14 sm:py-14">
+  <section id="contents">
+   <p class="text-xs font-bold uppercase tracking-widest text-indigo-600">Report navigation</p><h2 class="mt-2 text-2xl font-extrabold">Table of Contents</h2>
+   <div class="mt-5 grid gap-2 text-sm sm:grid-cols-2">
+    <a class="text-indigo-700" href="#abstract">01 · Abstract</a><a class="text-indigo-700" href="#intro">02 · Introduction</a>
+    <a class="text-indigo-700" href="#problem">03 · Problem Statement</a><a class="text-indigo-700" href="#aim">04 · Aim and Objectives</a>
+    <a class="text-indigo-700" href="#background">05 · Background and Concepts</a><a class="text-indigo-700" href="#requirements">06 · Requirements and Tools</a>
+    <a class="text-indigo-700" href="#method">07 · Methodology</a><a class="text-indigo-700" href="#architecture">08 · System Architecture</a>
+    <a class="text-indigo-700" href="#implementation">09 · Implementation</a><a class="text-indigo-700" href="#testing">10 · Testing and Evaluation</a>
+    <a class="text-indigo-700" href="#ethics">11 · Ethical Considerations</a><a class="text-indigo-700" href="#limits">12 · Limitations</a>
+    <a class="text-indigo-700" href="#future">13 · Future Work</a><a class="text-indigo-700" href="#conclusion">14 · Conclusion</a>
+    <a class="text-indigo-700" href="#refs">15 · References and Appendices</a>
+   </div>
+  </section>
+  <section id="abstract" class="border-l-4 border-indigo-500 pl-5">
+   <p class="text-xs font-bold uppercase tracking-widest text-indigo-600">01 · Abstract</p><h2 class="mt-2 text-2xl font-extrabold">Abstract</h2>
+   <p class="mt-4 text-sm leading-8 text-slate-600">Educational institutions collect information about attendance, study habits, assignment completion and previous academic results. Considered together, these indicators can help educators understand student progress and identify learners who may need additional support. This project explores an AI-based Student Performance Prediction System intended to organise these indicators and present an understandable estimate of academic performance.</p>
+   <p class="mt-3 text-sm leading-8 text-slate-600">The proposed analytical workflow includes data collection, cleaning, exploratory analysis, feature preparation and evaluation of supervised learning methods such as Decision Tree, Random Forest and regression. The web interface is developed using HTML, Tailwind CSS, custom CSS and JavaScript. It provides a dashboard and form for entering attendance, daily study hours, previous grades and assignment completion.</p>
+   <p class="mt-3 text-sm leading-8 text-slate-600">The current prototype demonstrates the interface and an illustrative rule-based score. It is not connected to a trained machine-learning model. Its output is therefore a demonstration, not a validated prediction. This report distinguishes the implemented front-end from the proposed machine-learning development work.</p>
+  </section>
+  <section id="intro">
+   <p class="text-xs font-bold uppercase tracking-widest text-indigo-600">02 · Project Context</p><h2 class="mt-2 text-2xl font-extrabold">Introduction</h2>
+   <p class="mt-4 text-sm leading-8 text-slate-600">Academic performance can be influenced by multiple factors. Attendance may indicate participation, study hours may provide an indication of independent learning, previous grades represent prior attainment, and assignment completion can reflect engagement with coursework. Reviewing these indicators manually across many student records may be time-consuming.</p>
+   <p class="mt-3 text-sm leading-8 text-slate-600">Machine Learning techniques can identify patterns in historical data and estimate outcomes for new records when suitable data, training and evaluation procedures are available. Such systems should support professional judgement rather than replace educators. This project demonstrates the concept through a responsive interface and defines a workflow for a future predictive model.</p>
+  </section>
+  <section id="problem">
+   <p class="text-xs font-bold uppercase tracking-widest text-indigo-600">03 · Project Need</p><h2 class="mt-2 text-2xl font-extrabold">Problem Statement</h2>
+   <p class="mt-4 text-sm leading-8 text-slate-600">Signs of academic difficulty may be spread across attendance, assessment and engagement records. If these indicators are not reviewed in a timely way, opportunities for early support may be missed. A structured system that brings relevant information together could help staff review progress more consistently.</p>
+   <div class="mt-5 rounded-2xl bg-indigo-50 p-5"><h3 class="font-bold text-indigo-950">Core project question</h3><p class="mt-2 text-sm leading-7 text-indigo-900">How can student academic indicators be organised and analysed to estimate performance and help identify learners who may benefit from additional academic support?</p></div>
+  </section>
+  <section id="aim">
+   <p class="text-xs font-bold uppercase tracking-widest text-indigo-600">04 · Project Direction</p><h2 class="mt-2 text-2xl font-extrabold">Aim and Objectives</h2>
+   <h3 class="mt-5 font-bold">Aim</h3><p class="mt-2 text-sm leading-7 text-slate-600">To design and demonstrate a student performance prediction system that uses academic indicators to estimate performance and communicate where further learning support may be appropriate.</p>
+   <h3 class="mt-5 font-bold">Objectives</h3>
+   <ul class="mt-3 list-disc space-y-2 pl-5 text-sm leading-7 text-slate-600">
+    <li>Identify relevant indicators: attendance, study hours, previous grades and assignment completion.</li><li>Define a data preparation workflow for cleaning and feature preparation.</li>
+    <li>Explore Decision Tree, Random Forest and regression methods for a future trained implementation.</li><li>Build a responsive interface for entering student information and displaying a demonstration result.</li>
+    <li>Consider evaluation, limitations, privacy and fairness in educational prediction.</li><li>Identify the work needed to connect a trained model to the application.</li>
+   </ul>
+  </section>
+  <section id="background">
+   <p class="text-xs font-bold uppercase tracking-widest text-indigo-600">05 · Technical Background</p><h2 class="mt-2 text-2xl font-extrabold">Background and Key Concepts</h2>
+   <div class="mt-5 space-y-4 text-sm leading-7 text-slate-600">
+    <p><b class="text-slate-900">Artificial Intelligence and Machine Learning.</b> AI concerns systems that perform tasks associated with intelligent behaviour. Machine Learning is a branch of AI where algorithms learn patterns from data to make predictions or decisions.</p>
+    <p><b class="text-slate-900">Classification and regression.</b> Classification predicts categories, such as a risk group. Regression predicts a numerical value, such as an estimated mark. The appropriate task depends on the target variable.</p>
+    <p><b class="text-slate-900">Candidate algorithms.</b> Decision Trees create interpretable splits in data. Random Forest combines multiple trees. Linear Regression estimates continuous outcomes and can act as a baseline for numerical targets. These are candidate methods; this prototype does not report trained-model results.</p>
+   </div>
+  </section>
+  <section id="requirements">
+   <p class="text-xs font-bold uppercase tracking-widest text-indigo-600">06 · Requirements</p><h2 class="mt-2 text-2xl font-extrabold">System Requirements and Technologies</h2>
+   <div class="mt-5 grid gap-5 sm:grid-cols-2">
+    <div class="rounded-2xl border p-5"><h3 class="font-bold">Functional requirements</h3><ul class="mt-3 list-disc space-y-2 pl-5 text-sm leading-6 text-slate-600"><li>Display a dashboard and navigation.</li><li>Accept student indicators through a form.</li><li>Validate permitted input ranges.</li><li>Display a demonstration category and score.</li><li>Provide information about the system.</li></ul></div>
+    <div class="rounded-2xl border p-5"><h3 class="font-bold">Non-functional requirements</h3><ul class="mt-3 list-disc space-y-2 pl-5 text-sm leading-6 text-slate-600"><li>Responsive desktop and mobile layout.</li><li>Clear labels and understandable messages.</li><li>Consistent visual design.</li><li>Safe handling of user-entered text.</li><li>Privacy-aware data handling.</li></ul></div>
+   </div>
+   <div class="mt-6 overflow-x-auto rounded-xl border"><table class="w-full min-w-[520px] text-left text-sm"><thead class="bg-slate-50"><tr><th class="p-3">Technology</th><th class="p-3">Purpose</th><th class="p-3">Project status</th></tr></thead><tbody class="divide-y text-slate-600">
+    <tr><td class="p-3 font-semibold">HTML</td><td class="p-3">Page structure and form</td><td class="p-3">Used</td></tr><tr><td class="p-3 font-semibold">Tailwind CSS</td><td class="p-3">Responsive utility styling</td><td class="p-3">Used</td></tr><tr><td class="p-3 font-semibold">CSS</td><td class="p-3">Additional styling</td><td class="p-3">Used</td></tr><tr><td class="p-3 font-semibold">JavaScript</td><td class="p-3">Form validation and demo score</td><td class="p-3">Used</td></tr><tr><td class="p-3 font-semibold">Python, Pandas, NumPy</td><td class="p-3">Data processing and model work</td><td class="p-3">Proposed</td></tr><tr><td class="p-3 font-semibold">Scikit-learn</td><td class="p-3">Model training and evaluation</td><td class="p-3">Proposed</td></tr>
+   </tbody></table></div>
+  </section>
+  <section id="method">
+   <p class="text-xs font-bold uppercase tracking-widest text-indigo-600">07 · Project Method</p><h2 class="mt-2 text-2xl font-extrabold">Methodology</h2>
+   <p class="mt-4 text-sm leading-8 text-slate-600">The project is organised as a staged process. The current deliverable focuses on the interface prototype and the design of the predictive workflow. A complete machine-learning implementation requires a suitable authorised dataset and a documented evaluation process.</p>
+   <div class="mt-5 grid gap-3 sm:grid-cols-2">
+    <div class="rounded-xl bg-slate-50 p-4"><b>1. Data collection</b><p class="mt-1 text-sm text-slate-600">Obtain a suitable dataset with permission and clear field definitions.</p></div>
+    <div class="rounded-xl bg-slate-50 p-4"><b>2. Data cleaning</b><p class="mt-1 text-sm text-slate-600">Check missing values, duplicates, invalid ranges and inconsistencies.</p></div>
+    <div class="rounded-xl bg-slate-50 p-4"><b>3. Exploratory analysis</b><p class="mt-1 text-sm text-slate-600">Review distributions and relationships between indicators and outcomes.</p></div>
+    <div class="rounded-xl bg-slate-50 p-4"><b>4. Feature preparation</b><p class="mt-1 text-sm text-slate-600">Select inputs and encode categories where necessary.</p></div>
+    <div class="rounded-xl bg-slate-50 p-4"><b>5. Model training</b><p class="mt-1 text-sm text-slate-600">Train candidate algorithms using training data and a baseline.</p></div>
+    <div class="rounded-xl bg-slate-50 p-4"><b>6. Evaluation and integration</b><p class="mt-1 text-sm text-slate-600">Evaluate on held-out data and connect the chosen model to the app.</p></div>
+   </div>
+   <div class="mt-5 rounded-2xl bg-indigo-50 p-5"><b class="text-indigo-950">Suggested evaluation metrics</b><p class="mt-2 text-sm leading-7 text-indigo-900">For classification, consider confusion matrix, accuracy, precision, recall, F1-score and ROC-AUC where appropriate. For numerical prediction, consider MAE, RMSE and R². Do not report scores until calculated from a real evaluation dataset.</p></div>
+  </section>
+  <section id="architecture">
+   <p class="text-xs font-bold uppercase tracking-widest text-indigo-600">08 · System Design</p><h2 class="mt-2 text-2xl font-extrabold">System Architecture</h2>
+   <p class="mt-4 text-sm leading-8 text-slate-600">The intended system separates the user interface, data preparation, model service and result presentation. The following diagram shows the planned workflow. The current prototype implements the interface and an illustrative client-side score only.</p>
+   <div class="mx-auto mt-6 max-w-md space-y-2 rounded-2xl border bg-slate-50 p-5 text-center">
+    <div class="rounded-xl border bg-white p-3"><span class="text-xs font-bold text-indigo-600">INPUT</span><p class="font-semibold">Student academic information</p><p class="text-xs text-slate-500">Attendance · Study hours · Grades · Assignments</p></div><div class="text-xl font-bold text-indigo-500">↓</div>
+    <div class="rounded-xl border bg-white p-3"><span class="text-xs font-bold text-indigo-600">PROCESSING</span><p class="font-semibold">Validation and data preparation</p><p class="text-xs text-slate-500">Cleaning · Feature preparation</p></div><div class="text-xl font-bold text-indigo-500">↓</div>
+    <div class="rounded-xl border bg-white p-3"><span class="text-xs font-bold text-indigo-600">PLANNED MODEL SERVICE</span><p class="font-semibold">Trained machine-learning model</p><p class="text-xs text-slate-500">Decision Tree · Random Forest · Regression</p></div><div class="text-xl font-bold text-indigo-500">↓</div>
+    <div class="rounded-xl border border-emerald-200 bg-emerald-50 p-3"><span class="text-xs font-bold text-emerald-700">OUTPUT</span><p class="font-semibold">Performance estimate and support indicator</p></div>
+   </div>
+   <p class="mt-3 text-xs text-slate-500">Figure 1. Conceptual architecture. The trained model service is planned and is not part of the current front-end demonstration.</p>
+  </section>
+  <section id="implementation">
+   <p class="text-xs font-bold uppercase tracking-widest text-indigo-600">09 · Prototype Development</p><h2 class="mt-2 text-2xl font-extrabold">Implementation</h2>
+   <p class="mt-4 text-sm leading-8 text-slate-600">The prototype is a single-page interface. HTML defines the dashboard, navigation, input form and result area. Tailwind CSS provides responsive utility classes and custom CSS adds selected visual styling. JavaScript reads form values, validates the allowed ranges and updates the result panel.</p>
+   <h3 class="mt-5 font-bold">Input variables</h3>
+   <div class="mt-3 overflow-x-auto rounded-xl border"><table class="w-full min-w-[480px] text-left text-sm"><thead class="bg-slate-50"><tr><th class="p-3">Input</th><th class="p-3">Range</th><th class="p-3">Purpose</th></tr></thead><tbody class="divide-y text-slate-600">
+    <tr><td class="p-3 font-semibold">Attendance</td><td class="p-3">0–100%</td><td class="p-3">Attendance level</td></tr><tr><td class="p-3 font-semibold">Study hours</td><td class="p-3">0–24 hours/day</td><td class="p-3">Reported daily study time</td></tr><tr><td class="p-3 font-semibold">Previous grade</td><td class="p-3">0–100%</td><td class="p-3">Prior academic attainment</td></tr><tr><td class="p-3 font-semibold">Assignments</td><td class="p-3">0–100%</td><td class="p-3">Completion percentage</td></tr>
+   </tbody></table></div>
+   <h3 class="mt-5 font-bold">Demonstration scoring logic</h3>
+   <p class="mt-2 text-sm leading-7 text-slate-600">The current demonstration scales study hours to an illustrative maximum and combines the indicators using fixed weights. The result is mapped to “Likely to Pass”, “Needs Attention” or “At Risk”. These weights and thresholds are manually specified and have not been learned or validated using student outcome data.</p>
+   <pre class="mt-3 overflow-x-auto rounded-xl bg-slate-950 p-4 text-xs leading-6 text-emerald-200">Demo score = 0.25 × attendance
+           + 0.15 × scaled study-hours score
+           + 0.35 × previous grade
+           + 0.25 × assignment completion</pre>
+   <div class="mt-6 rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50 p-6"><h3 class="text-center font-bold">Project screenshot placeholders</h3><p class="mt-2 text-center text-sm text-slate-500">Replace these boxes with genuine screenshots from your running website.</p><div class="mt-4 grid gap-3 sm:grid-cols-3"><div class="rounded-lg border bg-white p-6 text-center text-xs text-slate-400">Screenshot 1<br>Dashboard</div><div class="rounded-lg border bg-white p-6 text-center text-xs text-slate-400">Screenshot 2<br>Input form</div><div class="rounded-lg border bg-white p-6 text-center text-xs text-slate-400">Screenshot 3<br>Result screen</div></div></div>
+  </section>
+  <section id="testing">
+   <p class="text-xs font-bold uppercase tracking-widest text-indigo-600">10 · Verification</p><h2 class="mt-2 text-2xl font-extrabold">Testing and Evaluation</h2>
+   <p class="mt-4 text-sm leading-8 text-slate-600">The front-end should be tested for correct rendering, form validation, result updates and responsive behaviour. Record the actual outcome after running the application and update the observed-result column below.</p>
+   <div class="mt-4 overflow-x-auto rounded-xl border"><table class="w-full min-w-[650px] text-left text-sm"><thead class="bg-slate-50"><tr><th class="p-3">Test</th><th class="p-3">Action</th><th class="p-3">Expected behaviour</th><th class="p-3">Observed</th></tr></thead><tbody class="divide-y text-slate-600">
+    <tr><td class="p-3 font-semibold">T01</td><td class="p-3">Open index.html</td><td class="p-3">Dashboard loads</td><td class="p-3">[Record]</td></tr><tr><td class="p-3 font-semibold">T02</td><td class="p-3">Enter valid values</td><td class="p-3">Demo score and category display</td><td class="p-3">[Record]</td></tr><tr><td class="p-3 font-semibold">T03</td><td class="p-3">Attendance above 100</td><td class="p-3">Validation message appears</td><td class="p-3">[Record]</td></tr><tr><td class="p-3 font-semibold">T04</td><td class="p-3">Negative study hours</td><td class="p-3">Validation message appears</td><td class="p-3">[Record]</td></tr><tr><td class="p-3 font-semibold">T05</td><td class="p-3">View on mobile</td><td class="p-3">Responsive layout</td><td class="p-3">[Record]</td></tr>
+   </tbody></table></div>
+   <p class="mt-3 text-xs text-slate-500">Do not claim a test passed unless you performed it. For a future trained model, use a held-out test set, avoid data leakage and report the dataset, target, split method, settings and suitable metrics.</p>
+  </section>
+  <section id="ethics">
+   <p class="text-xs font-bold uppercase tracking-widest text-indigo-600">11 · Responsible Use</p><h2 class="mt-2 text-2xl font-extrabold">Ethical, Privacy and Data Considerations</h2>
+   <ul class="mt-4 list-disc space-y-2 pl-5 text-sm leading-7 text-slate-600"><li><b>Privacy:</b> Use authorised data, collect only necessary fields and follow institutional data-protection requirements.</li><li><b>Fairness:</b> Check whether model errors differ across relevant groups where lawful and appropriate.</li><li><b>Transparency:</b> Explain that outputs are estimates and describe their limitations.</li><li><b>Human oversight:</b> Do not use a prediction as the sole basis for academic decisions.</li><li><b>Data quality:</b> Incomplete or unrepresentative records can lead to unreliable results.</li></ul>
+  </section>
+  <section id="limits">
+   <p class="text-xs font-bold uppercase tracking-widest text-indigo-600">12 · Current Scope</p><h2 class="mt-2 text-2xl font-extrabold">Limitations</h2>
+   <ul class="mt-4 list-disc space-y-2 pl-5 text-sm leading-7 text-slate-600"><li>The current deliverable is a front-end demonstration and does not call a trained machine-learning model.</li><li>Dashboard figures are illustrative and are not real institutional statistics.</li><li>The weighted score is manually specified and has not been validated against historical outcomes.</li><li>No dataset, model training results or predictive performance metrics are claimed in this prototype report.</li><li>The prototype does not include a production database, authentication or secure backend API.</li><li>Tailwind is loaded from a CDN, so internet access is needed unless the CSS is compiled locally.</li></ul>
+  </section>
+  <section id="future">
+   <p class="text-xs font-bold uppercase tracking-widest text-indigo-600">13 · Next Development Stage</p><h2 class="mt-2 text-2xl font-extrabold">Future Enhancements</h2>
+   <div class="mt-4 grid gap-3 sm:grid-cols-2"><div class="rounded-xl border p-4"><b>Trained ML model</b><p class="mt-1 text-sm text-slate-600">Train and evaluate models using an appropriate authorised dataset.</p></div><div class="rounded-xl border p-4"><b>Backend integration</b><p class="mt-1 text-sm text-slate-600">Build a Python API to return model predictions.</p></div><div class="rounded-xl border p-4"><b>Database support</b><p class="mt-1 text-sm text-slate-600">Store records securely with access and retention controls.</p></div><div class="rounded-xl border p-4"><b>Visual analytics</b><p class="mt-1 text-sm text-slate-600">Add trend charts and explanations of influential features.</p></div><div class="rounded-xl border p-4"><b>Model monitoring</b><p class="mt-1 text-sm text-slate-600">Monitor model performance and changes in incoming data.</p></div><div class="rounded-xl border p-4"><b>Security and accessibility</b><p class="mt-1 text-sm text-slate-600">Improve accessibility, authentication and secure deployment.</p></div></div>
+  </section>
+  <section id="conclusion">
+   <p class="text-xs font-bold uppercase tracking-widest text-indigo-600">14 · Final Summary</p><h2 class="mt-2 text-2xl font-extrabold">Conclusion</h2>
+   <p class="mt-4 text-sm leading-8 text-slate-600">This project defines an AI-based approach to student performance prediction and presents a responsive web interface demonstrating how key academic indicators can be entered and displayed. The prototype includes a dashboard, input validation and an illustrative result category. It also establishes a proposed workflow for data preparation, model development and evaluation.</p>
+   <p class="mt-3 text-sm leading-8 text-slate-600">The next major step is to connect the interface to a properly trained and evaluated model using a suitable dataset. Until then, the current score must be understood only as a demonstration. With careful attention to data quality, fairness, privacy and human oversight, a developed system could provide an additional tool to support academic monitoring and timely student assistance.</p>
+  </section>
+  <section id="refs">
+   <p class="text-xs font-bold uppercase tracking-widest text-indigo-600">15 · Supporting Material</p><h2 class="mt-2 text-2xl font-extrabold">References and Appendices</h2>
+   <p class="mt-4 text-sm leading-7 text-slate-600">Add the exact sources consulted during your research and format them according to your module's required referencing style. These official documentation pages can support the technical description:</p>
+   <ol class="mt-4 list-decimal space-y-3 pl-5 text-sm leading-7 text-slate-600"><li>Scikit-learn, <i>Machine Learning in Python — User Guide</i>: <a class="break-all text-indigo-700 underline" href="https://scikit-learn.org/stable/user_guide.html">https://scikit-learn.org/stable/user_guide.html</a></li><li>Python Software Foundation, <i>Python Documentation</i>: <a class="break-all text-indigo-700 underline" href="https://docs.python.org/3/">https://docs.python.org/3/</a></li><li>Pandas, <i>Getting started documentation</i>: <a class="break-all text-indigo-700 underline" href="https://pandas.pydata.org/docs/getting_started/index.html">https://pandas.pydata.org/docs/getting_started/index.html</a></li><li>Tailwind CSS, <i>Documentation</i>: <a class="break-all text-indigo-700 underline" href="https://tailwindcss.com/docs">https://tailwindcss.com/docs</a></li></ol>
+   <div class="mt-6 rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-5"><h3 class="font-bold">Appendix A · Evidence to add before submission</h3><ul class="mt-3 list-disc space-y-2 pl-5 text-sm leading-6 text-slate-600"><li>Real screenshots of the running website.</li><li>Dataset source, permission/licence and data dictionary, if used.</li><li>Actual test outcomes and issues identified.</li><li>Model training and evaluation details, only if completed.</li><li>Any required project schedule, weekly log or supervisor feedback.</li></ul></div>
+  </section>
+  <section class="no-print rounded-2xl bg-indigo-950 p-6 text-white"><h2 class="text-lg font-bold">Before submitting</h2><p class="mt-2 text-sm leading-7 text-indigo-100">Replace all bracketed placeholders, add genuine screenshots, record your actual test results and include evidence for any dataset or model work you completed. Check your university's required report structure and word count. This template intentionally does not invent experimental results.</p><button onclick="window.print()" class="mt-4 rounded-lg bg-white px-4 py-2 text-sm font-bold text-indigo-900">Print or save as PDF</button></section>
+ </div>
+</article>
+</main>
+</body>
+</html>
